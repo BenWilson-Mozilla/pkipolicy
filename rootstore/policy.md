@@ -438,7 +438,7 @@ timescale defined in the survey.
 
 ### 5.1 Algorithms
 
-Root certificates in our root store, and any certificate that
+Except as provided in § 5.1.4, root certificates in our root store, and any certificate that
 chains up to them, MUST use only algorithms and key sizes from the following
 set:
 
@@ -636,6 +636,14 @@ only changes being all of:
     requirements outlined above. 
 
 CAs MUST NOT sign SHA-1 hashes over other data, including CT pre-certificates.
+
+#### 5.1.4 Post-Quantum Algorithms for S/MIME
+
+An S/MIME CA Operator MAY use pure ML-DSA or Composite ML-DSA in certificates and associated certificate status objects for an email-only hierarchy approved under § 13 of the Mozilla Post-Quantum Certificate Policy. The CA Operator MAY use only the parameter sets and signature algorithms that Mozilla expressly authorizes under § 13 for the applicable key role, beginning on the applicable effective date.
+
+An S/MIME CA Operator MAY include ML-KEM or Composite ML-KEM subscriber public keys in certificates issued under an email-only hierarchy approved under § 13, to the extent expressly authorized by Mozilla under that section and beginning on the applicable effective date.
+
+The permissions in this section 5.1.4 apply only to S/MIME. All other applicable requirements of this policy and the S/MIME Baseline Requirements remain in effect.
 
 ### 5.2 Forbidden and Required Practices
 
