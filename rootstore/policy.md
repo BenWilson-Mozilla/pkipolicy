@@ -1,8 +1,8 @@
 # Mozilla Root Store Policy
 
-*Version 3.1*
+*Version 3.1.1*
 
-*[Effective July 1, 2026][Policy-Archive]*
+*[Effective January, 2027][Policy-Archive]*
 
 ## 1. Introduction
 
@@ -445,9 +445,25 @@ set:
 *   RSA keys whose modulus size in bits is divisible by 8, and is at
     least 2048 bits; *or*
 *   ECDSA keys using one of the following curves:
-    * P-256; 
+    * P-256, subject to the restrictions below; 
     * P-384; *or*
     * P-521.
+    
+Effective January 15, 2027, for publicly trusted TLS server authentication under this policy:
+*   CA operators MUST NOT use an ECDSA P-256 CA key to sign a TLS server certificate, a TLS precertificate, or a CA certificate for use in a TLS server authentication certification path.
+*   CA operators MUST NOT issue a CA certificate containing an ECDSA P-256 subject public key for use in a TLS server authentication certification path. This requirement applies to cross-certificates.
+*   For each TLS server certificate they issue, CA operators MUST make available a valid certification path to a root certificate in Mozilla’s root store with the websites trust bit enabled in which every CA certificate, including the root certificate, contains a key other than ECDSA P-256.
+
+A TLS server certificate MAY contain an ECDSA P-256 subject public key.
+
+Beginning March 15, 2027, Firefox will reject publicly trusted TLS server authentication certification paths that contain an ECDSA P-256 CA key in any root or intermediate CA certificate. This applies regardless of when the certificates in the path were issued or when they expire.
+
+Effective January 15, 2027, for publicly trusted S/MIME email protection under this policy:
+*   CA operators MUST NOT use an ECDSA P-256 CA key to sign an S/MIME subscriber certificate or a CA certificate for use in an S/MIME certification path.
+*   CA operators MUST NOT issue a CA certificate containing an ECDSA P-256 subject public key for use in an S/MIME certification path. This requirement applies to cross-certificates.
+*   For each S/MIME subscriber certificate they issue, CA operators MUST make available a valid certification path to a root certificate in Mozilla’s root store with the email trust bit enabled in which every CA certificate, including the root certificate, contains a key other than ECDSA P-256.
+
+An S/MIME subscriber certificate MAY contain an ECDSA P-256 subject public key.
 
 The following curves are not prohibited, but are not currently supported: Curve25519 and Curve448.
 
@@ -565,9 +581,7 @@ The above encodings consist of an ecPublicKey OID (1.2.840.10045.2.1) with a
 named curve parameter of the corresponding curve OID. Certificates MUST NOT use
 the implicit or specified curve forms.
 
-When a root or intermediate certificate's ECDSA key is used to produce a
-signature, only the following algorithms MAY be used, and with the following
-encoding requirements:
+Use of ECDSA CA keys is subject to the restrictions in Section 5.1. When a root or intermediate CA certificate’s ECDSA key is used to produce a signature, the signature algorithm and its encoding MUST meet the following requirements:
 
   * If the signing key is P-256, the signature MUST use ECDSA with SHA-256. The
   encoded AlgorithmIdentifier MUST match the following hex-encoded bytes:
